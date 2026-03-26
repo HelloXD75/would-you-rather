@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love 💖</title>
+</head>
+<body>
+  <h1>Would You Rather...? 💌</h1>
+  <div id="question"></div>
+  <button id="option1"></button>
+  <button id="option2"></button>
+  <div id="result"></div>
+
+  <script>
+    const rounds = [
+      ["my dih", "ASS 😘"],
+      ["give me head", "give me titjob"],
+      ["Write a love note 📝", "send me nudes "],
+      ["call ", "text"],
+      ["you send me titpic", "dih picture"]
+    ];
+    let current = 0;
+
+    function showRound() {
+      if(current < rounds.length){
+        document.getElementById("question").innerText = `Round ${current+1}:`;
+        document.getElementById("option1").innerText = rounds[current][0];
+        document.getElementById("option2").innerText = rounds[current][1];
+      } else {
+        document.getElementById("question").innerText = "All done! 💖";
+        document.getElementById("option1").style.display = "none";
+        document.getElementById("option2").style.display = "none";
+      }
+    }
+
+    document.getElementById("option1").onclick = () => { current++; showRound(); };
+    document.getElementById("option2").onclick = () => { current++; showRound(); };
+
+    showRound();
+  </script>
+</body>
+</html>
